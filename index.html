@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>니보스(@nibos_s2) 픽! | 영상 속 제품 번호로 찾기</title>
+<meta name="description" content="니보스 인스타그램·쓰레드·유튜브 영상과 게시물에 나온 제품을 번호로 바로 찾아보세요.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="🛍️ 니보스(@nibos_s2) 픽!">
+<meta property="og:description" content="영상·게시물 속 제품 번호로 바로 찾아보세요">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f8fafc;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --line-soft: #eef2f6;
+    --coupang-bg: #fef2f2;
+    --coupang-ink: #c81e1e;
+    --ali-bg: #fff7ed;
+    --ali-ink: #c2410c;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  a { color: inherit; }
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 36px 20px 96px;
+  }
+
+  /* Header */
+  header { padding: 8px 2px 26px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    letter-spacing: .02em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .eyebrow .dot { width: 4px; height: 4px; border-radius: 50%; background: #94a3b8; }
+  h1 {
+    margin: 12px 0 0;
+    font-size: 27px;
+    line-height: 1.28;
+    letter-spacing: -.02em;
+    font-weight: 800;
+  }
+  h1 .handle { color: var(--muted); font-weight: 700; }
+  .sub {
+    margin: 10px 0 0;
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+
+  /* Search */
+  .search-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin: 0 -20px;
+    padding: 12px 20px 10px;
+    background: rgba(255, 255, 255, .94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--bg-soft);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  .search-box:focus-within {
+    border-color: var(--ink);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(15, 23, 42, .06);
+  }
+  .search-box svg.icon {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin-left: 14px;
+    color: var(--muted);
+  }
+  #search {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    padding: 14px 10px 14px 10px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  #search::placeholder { color: #94a3b8; }
+  #search::-webkit-search-cancel-button,
+  #search::-webkit-search-decoration,
+  #search::-webkit-search-results-button { -webkit-appearance: none; appearance: none; display: none; }
+  #clearBtn {
+    flex: 0 0 auto;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+    border: 0;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  #clearBtn.show { display: inline-flex; }
+
+  /* Result meta */
+  .meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 2px 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .meta strong { color: var(--ink); font-weight: 700; }
+  #resetBtn {
+    border: 0;
+    background: none;
+    padding: 4px 2px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    display: none;
+  }
+  #resetBtn.show { display: inline; }
+
+  /* List */
+  ol.cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .card {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: #fff;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+  }
+  .card:hover { border-color: #cbd5e1; box-shadow: 0 6px 20px rgba(15, 23, 42, .06); }
+  .num {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: .01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+  .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .01em;
+  }
+  .chip.coupang { background: var(--coupang-bg); color: var(--coupang-ink); }
+  .chip.ali { background: var(--ali-bg); color: var(--ali-ink); }
+  .name {
+    margin: 8px 0 0;
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -.01em;
+  }
+  .price {
+    margin: 4px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .price.none { display: none; }
+  .foot { margin-top: 14px; }
+  .buy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -.01em;
+    transition: background .15s, transform .1s;
+  }
+  .buy:hover { background: #1e293b; }
+  .buy:active { transform: scale(.985); }
+  .buy svg { width: 16px; height: 16px; }
+
+  /* Empty */
+  .empty {
+    display: none;
+    padding: 56px 20px;
+    text-align: center;
+    border: 1px dashed #cbd5e1;
+    border-radius: 20px;
+    background: var(--bg-soft);
+  }
+  .empty.show { display: block; }
+  .empty .em { font-size: 30px; }
+  .empty p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
+  .empty p strong { color: var(--ink); }
+
+  /* Footer */
+  footer.site {
+    margin-top: 34px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-soft);
+    text-align: center;
+    font-size: 12.5px;
+    color: #94a3b8;
+  }
+  .disclosure-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    background: rgba(248, 250, 252, .96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    padding: 9px 16px calc(9px + env(safe-area-inset-bottom, 0px));
+  }
+  .disclosure-bar p {
+    max-width: 560px;
+    margin: 0 auto;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    text-align: center;
+  }
+  /* Netlify 무료 플랜 'Powered by Netlify' 배지(우측 하단 고정)와 문구가 겹치지 않도록
+     좁은 화면에서는 대가성 문구를 배지 위쪽으로 올려 둔다. */
+  @media (max-width: 960px) {
+    body.has-nl-badge .wrap { padding-bottom: 150px; }
+    body.has-nl-badge .disclosure-bar { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+  }
+  @media (max-width: 380px) {
+    h1 { font-size: 24px; }
+    .card { padding: 16px 14px; gap: 12px; }
+    .num { width: 46px; height: 46px; border-radius: 14px; font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">NIBOS PICKS <span class="dot"></span> @nibos_s2</div>
+      <h1>🛍️ 니보스<span class="handle">(@nibos_s2)</span> 픽!</h1>
+      <p class="sub">영상·게시물 속 제품 번호로 바로 찾아보세요</p>
+    </header>
+
+    <div class="search-bar">
+      <div class="search-box">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+        <input id="search" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
+               placeholder="번호나 상품명 입력 (예: 01, 토스트)" aria-label="제품 번호나 상품명 검색">
+        <button id="clearBtn" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+    </div>
+
+    <div class="meta">
+      <span id="count"></span>
+      <button id="resetBtn" type="button">전체 보기</button>
+    </div>
+
+    <ol class="cards" id="cards" aria-live="polite"></ol>
+
+    <div class="empty" id="empty">
+      <div class="em">🔍</div>
+      <p id="emptyText">아직 그 번호의 제품이 없어요.<br>영상·게시물에 적힌 번호를 다시 확인해 주세요.</p>
+    </div>
+
+    <footer class="site">
+      © 니보스 @nibos_s2 · 인스타그램 · 쓰레드 · 유튜브
+    </footer>
+  </div>
+
+  <div class="disclosure-bar" role="note" aria-label="제휴 링크 안내">
+    <p>이 페이지의 링크를 통해 구매 시 쿠팡 파트너스 및 알리익스프레스 어필리에이트 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다.</p>
+  </div>
+
+<script id="products-data" type="application/json">{"updatedAt":"2026-12-18","products":[{"number":"01","name":"HTC NE25 오픈형 AI 통역 이어폰","price":"23,216원","store":"알리익스프레스","url":"https://s.click.aliexpress.com/e/_c3G7qt5r","keywords":["이어폰","통역","AI","블루투스","HTC","NE25"]},{"number":"02","name":"복음자리 토스트용 키위소스 1kg","price":"9,900원","store":"쿠팡","url":"https://link.coupang.com/a/ju9g08PMM8","keywords":["키위","소스","토스트","잼","복음자리"]},{"number":"03","name":"삼립 갓 쪄낸 단팥 호빵 12개입","price":"11,780원","store":"쿠팡","url":"https://link.coupang.com/a/jun5WmsfTw","keywords":["호빵","단팥","삼립","간식","겨울"]},{"number":"04","name":"비비고 단팥붕어빵 50% 특가","price":"4,990원","store":"쿠팡","url":"https://link.coupang.com/a/jtt2H1G2yO","keywords":["붕어빵","단팥","비비고","간식","겨울"]},{"number":"05","name":"단미 고구마 듀얼 손난로 보조배터리 2P","price":"","store":"쿠팡","url":"https://link.coupang.com/a/jsPxel9OKG","keywords":["손난로","보조배터리","고구마","단미","핫팩"]},{"number":"06","name":"홈플래닛 PTC 타워 리모컨 온풍기","price":"39,990원","store":"쿠팡","url":"https://link.coupang.com/a/jsIRFnGSgS","keywords":["온풍기","히터","PTC","타워","홈플래닛"]},{"number":"07","name":"카피바라 뽀글이 실내 슬리퍼","price":"2,489원","store":"알리익스프레스","url":"https://s.click.aliexpress.com/e/_c38cegRn","keywords":["슬리퍼","카피바라","뽀글이","실내화","방한"]},{"number":"08","name":"눈꽃 LED 미니 트리","price":"7,017원~","store":"알리익스프레스","url":"https://s.click.aliexpress.com/e/_c3YkLG33","keywords":["트리","LED","크리스마스","미니트리","눈꽃","인테리어"]},{"number":"09","name":"한일 탄소열선 고급 전기요","price":"27,900원","store":"쿠팡","url":"https://link.coupang.com/a/jsi8Nsd75E","keywords":["전기요","전기장판","탄소","한일","겨울"]},{"number":"10","name":"홈플래닛 초음파 가습기 4L","price":"23,690원","store":"쿠팡","url":"https://link.coupang.com/a/jshAhwpR7c","keywords":["가습기","초음파","홈플래닛","건조","겨울"]},{"number":"11","name":"클리나 원터치 보온보냉 텀블러","price":"9,900원","store":"쿠팡","url":"https://link.coupang.com/a/jwL5aGQYlF","keywords":["텀블러","보온병","보온텀블러","원터치","클리나"]},{"number":"12","name":"사세 버팔로윙봉 골드 (냉동) 1kg","price":"16,900원","store":"쿠팡","url":"https://link.coupang.com/a/jwOKhkxSjB","keywords":["치킨","버팔로윙","냉동치킨","사세","야식","에어프라이어"]},{"number":"13","name":"기모 니트 넥워머 (5컬러)","price":"1,522원","store":"알리익스프레스","url":"https://s.click.aliexpress.com/e/_c4BS9OXr","keywords":["넥워머","목도리","방한","기모","겨울","출근길"]},{"number":"14","name":"슈톨렌 490g 선물세트 (독일 전통 크리스마스 빵)","price":"30,150원","store":"쿠팡","url":"https://link.coupang.com/a/jxQiYlJzrM","keywords":["슈톨렌","크리스마스빵","크리스마스케이크","독일빵","선물세트","겨울간식"]},{"number":"15","name":"포항 구룡포 햇 과메기 야채세트 (270g)","price":"27,900원","store":"쿠팡","url":"https://link.coupang.com/a/jyqLmTG5Js","keywords":["과메기","구룡포과메기","과메기야채세트","겨울야식","안주","로켓배송"]},{"number":"16","name":"사옹원 씨앗호떡 (냉동) 400g · 4개입","price":"4,410원","store":"쿠팡","url":"https://link.coupang.com/a/jytdCgds8O","keywords":["씨앗호떡","호떡","사옹원","겨울간식","꿀호떡","냉동간식"]},{"number":"17","name":"겨울 기모 터치 장갑 (블랙·그레이)","price":"1,517원","store":"알리익스프레스","url":"https://s.click.aliexpress.com/e/_c3Kfv1uD","keywords":["장갑","터치장갑","기모장갑","방한장갑","출근길","겨울"]}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('products-data').textContent);
+  var products = (DATA.products || []).slice().sort(function (a, b) {
+    return String(b.number).localeCompare(String(a.number));
+  });
+
+  var input = document.getElementById('search');
+  var clearBtn = document.getElementById('clearBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var cardsEl = document.getElementById('cards');
+  var countEl = document.getElementById('count');
+  var emptyEl = document.getElementById('empty');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function storeClass(store) { return store === '쿠팡' ? 'coupang' : 'ali'; }
+
+  function cardHtml(p) {
+    var price = p.price ? '<p class="price">' + esc(p.price) + '</p>' : '';
+    var hay = [p.number, p.name, p.store, p.price, (p.keywords || []).join(' ')].join(' ').toLowerCase();
+    return '<li class="card" data-number="' + esc(p.number) + '" data-hay="' + esc(hay) + '">' +
+      '<div class="num" aria-label="번호 ' + esc(p.number) + '">' + esc(p.number) + '</div>' +
+      '<div class="body">' +
+        '<div class="top"><span class="chip ' + storeClass(p.store) + '">' + esc(p.store) + '</span></div>' +
+        '<h2 class="name">' + esc(p.name) + '</h2>' +
+        price +
+        '<div class="foot"><a class="buy" href="' + esc(p.url) + '" target="_blank" rel="sponsored noopener noreferrer">' +
+          '바로 구매' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>' +
+        '</a></div>' +
+      '</div>' +
+    '</li>';
+  }
+
+  cardsEl.innerHTML = products.map(cardHtml).join('');
+  var cards = Array.prototype.slice.call(cardsEl.children);
+
+  function normalizeQuery(raw) {
+    return String(raw || '').trim().toLowerCase().replace(/^#/, '').replace(/번$/, '').trim();
+  }
+
+  function matches(hay, number, q) {
+    if (!q) return true;
+    if (/^\d+$/.test(q)) {
+      var padded = q.length === 1 ? '0' + q : q;
+      if (number === padded) return true;
+    }
+    var tokens = q.split(/\s+/).filter(Boolean);
+    for (var i = 0; i < tokens.length; i++) {
+      if (hay.indexOf(tokens[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function render() {
+    var q = normalizeQuery(input.value);
+    var digits = /^\d+$/.test(q);
+    var padded = q && q.length === 1 ? '0' + q : q;
+    var exactExists = digits && cards.some(function (c) { return c.getAttribute('data-number') === padded; });
+    var shown = 0;
+
+    cards.forEach(function (c) {
+      var number = c.getAttribute('data-number');
+      var hay = c.getAttribute('data-hay');
+      var ok;
+      if (!q) ok = true;
+      else if (exactExists) ok = number === padded;
+      else ok = matches(hay, number, q);
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+
+    clearBtn.classList.toggle('show', input.value.length > 0);
+    resetBtn.classList.toggle('show', q.length > 0);
+
+    if (!q) {
+      countEl.innerHTML = '전체 <strong>' + products.length + '</strong>개 · 최신 번호순';
+    } else {
+      countEl.innerHTML = '검색 결과 <strong>' + shown + '</strong>개';
+    }
+
+    emptyEl.classList.toggle('show', shown === 0);
+    if (shown === 0) {
+      document.getElementById('emptyText').innerHTML =
+        '<strong>' + esc(input.value.trim()) + '</strong>에 맞는 제품을 찾지 못했어요.<br>영상·게시물에 적힌 번호를 다시 확인해 주세요.';
+    }
+  }
+
+  function applyHash() {
+    var h = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
+    if (h) {
+      input.value = h;
+      render();
+    }
+  }
+
+  input.addEventListener('input', render);
+  input.addEventListener('search', render);
+  clearBtn.addEventListener('click', function () {
+    input.value = '';
+    render();
+    input.focus();
+  });
+  resetBtn.addEventListener('click', function () {
+    input.value = '';
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    render();
+    input.focus();
+  });
+  window.addEventListener('hashchange', applyHash);
+
+  applyHash();
+  render();
+
+  // Netlify 무료 플랜 배지(iframe#nl-badge-frame)가 붙으면 body 에 표시해 두고,
+  // 좁은 화면에서 대가성 문구 바가 배지와 겹치지 않게 여백을 둔다.
+  function syncBadge(){ document.body.classList.toggle('has-nl-badge', !!document.getElementById('nl-badge-frame')); }
+  try {
+    new MutationObserver(syncBadge).observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+  syncBadge();
+  window.addEventListener('load', syncBadge);
+
+  window.__nibos = { products: products, render: render };
+})();
+</script>
+</body>
+</html>
