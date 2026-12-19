@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "products": [
     {
       "number": "01",
@@ -290,6 +290,22 @@
         "냉동간식",
         "겨울간식",
         "야식"
+      ]
+    },
+    {
+      "number": "21",
+      "name": "USB 발열조끼 21구역 4스위치",
+      "price": "22,511원",
+      "store": "알리익스프레스",
+      "url": "https://s.click.aliexpress.com/e/_c3qHIET3",
+      "keywords": [
+        "발열조끼",
+        "온열조끼",
+        "히팅조끼",
+        "방한",
+        "출근길",
+        "겨울",
+        "USB"
       ]
     }
   ]
